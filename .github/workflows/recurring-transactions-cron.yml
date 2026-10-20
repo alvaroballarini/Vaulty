@@ -18,6 +18,10 @@ jobs:
 
       - name: Call API
         run: |
+          if [ -z "$CRON_SECRET" ]; then
+            echo "::error::Falta el secreto CRON_SECRET en GitHub Actions. Debe coincidir con el del despliegue de Vercel."
+            exit 1
+          fi
           curl --fail-with-body -X GET \
             "https://vaultytest.vercel.app/api/cron/recurring-transactions" \
             -H "Authorization: Bearer $CRON_SECRET"

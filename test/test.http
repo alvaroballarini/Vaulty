@@ -1,0 +1,13 @@
+@testCode = 123456789
+
+### Prueba local: requiere CRON_SECRET=123456789 en .env y reiniciar el servidor.
+# Esta petición procesa los movimientos recurrentes vencidos de la base configurada.
+GET http://localhost:3000/api/cron/recurring-transactions HTTP/1.1
+Authorization: Bearer {{testCode}}
+Accept: application/json
+
+### Prueba en Vercel: requiere el mismo CRON_SECRET en el despliegue.
+# Después de configurar la variable en Vercel, crear un nuevo despliegue.
+GET https://vaultytest.vercel.app/api/cron/recurring-transactions HTTP/1.1
+Authorization: Bearer {{testCode}}
+Accept: application/json
