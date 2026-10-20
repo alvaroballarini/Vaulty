@@ -230,3 +230,5 @@ Vaulty es un proyecto personal creado para resolver una necesidad concreta: comp
 Los recorridos reorganizados, la configuración de la automatización y el resultado de sus comprobaciones se describen en [Acceso y gestión](docs/acceso-y-gestion.md).
 
 El primer acceso incluye un [recorrido guiado](docs/recorrido-guiado.md) de las funciones principales, que se puede repetir desde Mi perfil.
+
+La [configuración del cron](docs/cron-pruebas.md) explica cómo usar `CRON_SECRET` en `.env`, Vercel y GitHub Actions. Las peticiones de `cron.http` leen el valor local automáticamente con REST Client de VS Code.

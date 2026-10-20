@@ -46,10 +46,29 @@ test("cron accepts Bearer 123456789 when the server uses the same test code", as
   assert.equal(route.calls(), 1);
 });
 
+test("cron uses the updated secret and rejects the old value without a code change", async (t) => {
+  withSecret(t, TEST_SECRET);
+  const route = loadRoute();
+  assert.equal((await route.GET(request(`Bearer ${TEST_SECRET}`))).status, 200);
+
+  process.env.CRON_SECRET = "nuevo-valor-solo-para-pruebas";
+  assert.equal((await route.GET(request(`Bearer ${TEST_SECRET}`))).status, 401);
+  assert.equal(
+    (await route.GET(request("Bearer nuevo-valor-solo-para-pruebas"))).status,
+    200,
+  );
+  assert.equal(route.calls(), 2);
+});
+
 test("cron rejects missing, incorrect and non-Bearer credentials without processing", async (t) => {
   withSecret(t, TEST_SECRET);
   const route = loadRoute();
-  for (const authorization of [undefined, TEST_SECRET, "Bearer incorrecto", `Basic ${TEST_SECRET}`]) {
+  for (const authorization of [
+    undefined,
+    TEST_SECRET,
+    "Bearer incorrecto",
+    `Basic ${TEST_SECRET}`,
+  ]) {
     const response = await route.GET(request(authorization));
     assert.equal(response.status, 401);
     assert.deepEqual(await response.json(), { message: "Unauthorized" });

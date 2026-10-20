@@ -1,13 +1,14 @@
-@testCode = 123456789
+# REST Client de VS Code lee el .env ubicado junto a este archivo.
+# Cambiar CRON_SECRET en .env; no hace falta editar estas peticiones.
 
-### Prueba local: requiere CRON_SECRET=123456789 en .env y reiniciar el servidor.
+### Prueba local: reiniciar el servidor después de cambiar .env.
 # Esta petición procesa los movimientos recurrentes vencidos de la base configurada.
 GET http://localhost:3000/api/cron/recurring-transactions HTTP/1.1
-Authorization: Bearer {{testCode}}
+Authorization: Bearer {{$dotenv CRON_SECRET}}
 Accept: application/json
 
 ### Prueba en Vercel: requiere el mismo CRON_SECRET en el despliegue.
 # Después de configurar la variable en Vercel, crear un nuevo despliegue.
 GET https://vaultytest.vercel.app/api/cron/recurring-transactions HTTP/1.1
-Authorization: Bearer {{testCode}}
+Authorization: Bearer {{$dotenv CRON_SECRET}}
 Accept: application/json

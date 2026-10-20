@@ -26,4 +26,6 @@ jobs:
             "https://vaultytest.vercel.app/api/cron/recurring-transactions" \
             -H "Authorization: Bearer $CRON_SECRET"
         env:
+          # Se configura en GitHub → Settings → Secrets and variables → Actions.
+          # Debe coincidir con CRON_SECRET del despliegue; GitHub no lee el .env local.
           CRON_SECRET: ${{ secrets.CRON_SECRET }}
