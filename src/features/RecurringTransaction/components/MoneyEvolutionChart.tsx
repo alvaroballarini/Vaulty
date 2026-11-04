@@ -180,7 +180,10 @@ export function MoneyEvolutionChart({
                 strokeWidth={2.5}
                 fill={`url(#${gradientId})`}
                 dot={{ r: 3, fill: "var(--primary)", strokeWidth: 0 }}
-                isAnimationActive={false}
+                isAnimationActive={true}
+                animationDuration={2200}
+                animationBegin={0}
+                animationEasing="ease-out"
               />
             </AreaChart>
           </ChartContainer>
