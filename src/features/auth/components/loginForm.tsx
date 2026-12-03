@@ -8,6 +8,7 @@ import loginService from "../service/auth.service";
 import { loginSchema } from "../types/schemaAuth";
 import { AuthField } from "./AuthField";
 import { Button } from "@/components/ui/button";
+import { demoService } from "@/features/demo/service/demo.service";
 
 export function LoginForm() {
   const router = useRouter();
@@ -59,6 +60,17 @@ export function LoginForm() {
       setLoading(false);
     }
   }
+  async function demo() {
+    const result = await demoService();
+    if (!result.ok) {
+      setError(result.error);
+      return;
+    }
+    cache.clear();
+    router.replace("/");
+    router.refresh();
+  }
+  
   return (
     <form ref={formRef} onSubmit={submit} className="space-y-5" noValidate>
       <fieldset disabled={loading} className="space-y-5">
@@ -142,6 +154,16 @@ export function LoginForm() {
         >
           Creá tu cuenta
         </Link>
+      </p>
+      <p className="text-sm text-muted-foreground">
+        ¿Querés probar Vaulty?{" "}
+        <Button
+          type="button"
+          onClick={demo}
+          className="inline-flex min-h-11 items-center font-medium underline-offset-4 hover:underline"
+        >
+          Probá la demo
+        </Button>
       </p>
     </form>
   );

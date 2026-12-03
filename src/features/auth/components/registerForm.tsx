@@ -1,11 +1,12 @@
 "use client";
+
+import { User, Mail, Lock, ArrowRight, LoaderCircle } from "lucide-react";
+import { createUserSchema } from "@/features/user/types/schemaUser";
+import { registerService } from "../service/auth.service";
+import { useQueryClient } from "@tanstack/react-query";
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
-import { useQueryClient } from "@tanstack/react-query";
-import { User, Mail, Lock, ArrowRight, LoaderCircle } from "lucide-react";
-import { registerService } from "../service/auth.service";
-import { createUserSchema } from "@/features/user/types/schemaUser";
 import { AuthField } from "./AuthField";
 import { Button } from "@/components/ui/button";
 
@@ -63,6 +64,7 @@ export function RegisterForm() {
       setLoading(false);
     }
   }
+
   return (
     <form ref={ref} onSubmit={submit} className="space-y-5" noValidate>
       <fieldset disabled={loading} className="space-y-5">
